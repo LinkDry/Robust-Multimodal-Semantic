@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ICME 2027｜缺模态语义通信摸底</title><style>body{margin:3rem auto;padding:0 1.4rem;max-width:72rem;color:#182c37;background:#f8fafb;font:16px/1.7 system-ui,sans-serif}main{background:white;padding:2rem 2.5rem;border-top:6px solid #13766c}h1,h2,h3{line-height:1.25}h1{font-size:2rem}a{color:#065d75}table{border-collapse:collapse;width:100%;font-size:.91rem}td,th{text-align:left;vertical-align:top;border:1px solid #dae4e8;padding:.55rem}th{background:#e8f4f3}code{overflow-wrap:anywhere;background:#eef3f6;padding:.1rem .22rem}tr:nth-child(even){background:#f8fafb}@media(max-width:800px){body{margin:0;padding:0}main{padding:1rem}.table-scroll{overflow:auto}table{min-width:620px}}@media print{main{border:0;padding:0}body{margin:0;background:white}tr{break-inside:avoid}}</style><main><h1>缺模态鲁棒的多模态语义通信：ICME 2027 第一轮摸底</h1>
+<p><strong>核查日期：2026 年 12 月 7 日。</strong> <a href="https://2027.ieeeicme.org/about/important-dates">官方日期</a>列出 regular paper 截止日为 <strong>2026 年 12 月 30 日</strong>；<a href="https://2027.ieeeicme.org/authors/initial-author-instructions">作者须知</a>规定 6 页含图和参考文献。</p>
+<p><strong>建议：先跑 T-DeepSC / CMU-MOSEI 单任务，再做 UPMC Food-101 图文分类的冻结特征收发机。</strong> 如果还没准备好 VQAv2 区域特征，VQA 放在备选；LAM-MSC 留作生成式相关工作，不做主定量对照。不能写“首次结合缺模态与语义通信”，可以验证的是：<strong>同等信道使用量下，同时遇到一路完全不可用和另一路低 SNR 时，接收端是否应根据可观测可靠性，在原样融合、补偿和忽略之间切换？</strong></p>
+<h2>1. 论文：哪些先例直接重合？</h2>
+<p>窗口是 2024-01-01 至 2026-12-07。检索使用 <code>multimodal/multi-modal/cross-modal semantic communication</code> 与 <code>missing/incomplete modalities</code>、<code>modality completion/erasure/dropout</code>、<code>arbitrary modality combinations</code> 等交叉组合，并查了 DOI、作者公开稿与 GitHub。第一轮非系统综述；未找到代码或实验不等于不存在。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>论文 / 出处</th>
+<th>核心方法</th>
+<th>与目标的重合和证据边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zhu 等，<a href="https://doi.org/10.1109/WCNC57260.2024.10570632">Hashing-Based Multi-Modal Semantic Communication</a>，IEEE WCNC 2024</td>
+<td>自注意力细粒度融合、二值语义哈希、显式模态补全；摘要报告两个多模态数据集及多种信道条件。</td>
+<td><strong>直接重合：输入缺模态。</strong> DOI/会议信息已核，方法据作者摘要；未核到全文中的数据集名字、缺失位置和联合评测细节，未定位作者代码。</td>
+</tr>
+<tr>
+<td>Chen 等，<a href="https://cis.temple.edu/~jiewu/research/publications/Publication_files/3774904.3792238.pdf">Grasp: Refining Semantic Graphs into Purified Knowledge for Cross-Modal Communication</a>，ACM WWW 2026</td>
+<td>语义分块图和 GNN、互信息解耦与跨模态对齐、共享 VQ 码本；按解调置信度做软恢复，再用跨模态注意力补证据。</td>
+<td><strong>最接近：</strong>§3.4.2 明示低 SNR 或缺模态，且已有置信度恢复。全文 §4 / Fig. 2–5 的 CMU-MOSEI、VQAv2、MM-IMDb 主要是 AWGN/Rayleigh 的 SNR 扫描和模块消融，本轮未找到按整路 mask、缺失率和 SNR 交叉报告的结果；未定位作者代码。</td>
+</tr>
+<tr>
+<td>Zhao 等，<a href="https://doi.org/10.1109/TCOMM.2026.3707756">Composable Multimodal Semantic Communication: A Lightweight Large AI Model Approach</a>，IEEE TCOM 2026</td>
+<td>以文本作桥、用可学习权重组合任意图像/音频/视频输入；冻结 LLM 与视觉提示增强语义，接收端扩散生成。</td>
+<td><strong>紧邻的源端任意输入组合先例。</strong> 摘要有任意/典型组合实验，不能据此认定有整路链路中断、缺失掩码与 SNR 的任务级交叉测试。未定位作者代码。</td>
+</tr>
+</tbody>
+</table></div>
+<p>相邻但不混为一谈：<a href="https://www.ijcai.org/proceedings/2026/465">Bridge，IJCAI 2026</a> 解耦模态私有/共享特征，用对比对齐和量化抗噪，侧重跨 SNR 语义一致性与重建；<a href="https://arxiv.org/abs/2408.04535">SyncSC，IEEE TWC 2025</a> 用包级 FEC 和文本丢包隐藏保障音视频同步，包级擦除不是发送端没有整路输入；<a href="https://doi.org/10.1109/TWC.2026.3707164">DMSC，IEEE TWC 2026</a> 已覆盖共享/独有/协同语义和按信道/服务切换的传输模式，不宜把“按信道切换”本身写成创新。<a href="https://arxiv.org/abs/2611.34184">HSL，2026 年 11 月预印本</a>直接做缺模态 MSA 和分层回补，但不是带信道和传输预算的收发机。</p>
+<h2>2. 公开代码、数据规模与 16 GB 难度</h2>
+<p>“16 GB”是<strong>分工作负载的可行性评估</strong>，不是实测最低显存。对主要仓库做了浅克隆和源码检查；本机 RTX 5060 Ti（16,311 MiB）用已装 PyTorch <code>2.14.0+cu130</code> 跑通一个 CUDA 矩阵乘法，未下载训练集或权重、未跑模型训练、未测峰值。优先复用支持 <code>sm_120</code> 的独立现代环境，不照装旧 CUDA/PyTorch；先从单批前反向测 <code>max_memory_allocated</code> / <code>max_memory_reserved</code>。依赖里有私有路径和网络下载，不要将“仓库可读”写成“原结果可复现”。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>基线 / 已检查版本</th>
+<th>任务与数据规模</th>
+<th>16 GB 可行性</th>
+<th>改造性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/zhang-guangyi/t-udeepsc/tree/6752594/TDeepSC">T-DeepSC</a> <code>6752594</code></td>
+<td>三模态 MSA：MOSI 2,199、MOSEI 约 2.35 万片段（配置默认 MOSEI）；VQAv2：443,757 train / 214,354 val 问题，官方另有 447,793 test，仓库方案另使用 VG；另有 CIFAR-10、SST-2 的单模态分支。</td>
+<td><strong>MSA 中低</strong>：预提取音视频特征、冻结 BERT 或渐进解冻、AMP、microbatch 8 起测。<strong>VQA 中高</strong>：先用已有 region features 和小 batch，主要额外成本是区域特征下载/预处理及 VG 对齐。</td>
+<td><strong>高</strong>。任务专用收发机；在编码前处理源缺失，在 <code>*_channel_to_decoder</code> 后、<code>cat</code> 前处理接收端缺失/门控。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/zhang-guangyi/t-udeepsc/tree/6752594/UDeepSC">U-DeepSC</a> <code>6752594</code></td>
+<td>同类 VQA/MSA 与图像、文本分类/重建；仓库无原生 Food-101。</td>
+<td><strong>单任务中，原多任务中高</strong>：单卡脚本存在但别按文件名相信任务数；先按实际配置启用 <code>msa</code>、缩小 batch。未核全部论文配置的复现与峰值。</td>
+<td><strong>高</strong>。<code>transmit</code>/<code>_select_modal_features</code>/<code>_decode</code> 边界明确；能跑单模态任务不代表多模态任务能接收缺一路输入。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/plus1-top/LAMMSC">LAMMSC 可访问实现</a> <code>fe2c26e</code></td>
+<td>图/音/视频 ↔ 文本的生成与重建；<a href="https://arxiv.org/html/2309.01249v2">论文</a>（IEEE Communications Magazine 2025）报告 VOC2012 17,125 图、LibriSpeech 约 1,000 小时、UCF101 约 13.3k 视频；无 VQA、MOSI/MOSEI 或 Food-101 分类入口。</td>
+<td><strong>高</strong>：不保证整套 CoDi 路径 ≤16 GB；FP16、单输出、分阶段加载/CPU offload 只作为推理试验方案。外部 LKB 服务、各权重是独立复现障碍。</td>
+<td><strong>低</strong>（判别任务）。文本中间表示和扩散重建，与下游任务判别基线不是同一比较对象。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/OverfitFlow/DPL">DPL</a> <code>2036c2b</code>，CVPR 2026</td>
+<td>UPMC Food-101 约 9.1 万图文对；另有 MM-IMDb、Hateful Memes。</td>
+<td><strong>仅头部低</strong>：冻结/缓存双编码器特征后训练小头，原 CLIP 图像管线未实测。</td>
+<td><strong>高</strong>。按缺失模式取类别原型，直接替换接收端分类头；不是潜变量补全。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/js257/SMCIR">SMCIR</a> <code>a080d77</code>，AAAI 2026</td>
+<td>MOSI 2,199 / MOSEI 约 2.35 万片段。</td>
+<td><strong>模块低，原模型中</strong>：BERT-base + 对齐特征，原峰值未知。注意 CPU/GPU 搬运，不要只报显存。</td>
+<td><strong>中</strong>。迁移按样本诊断和选择性补偿；原生成路径依赖文本引导，不直接覆盖整路缺文本。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/zhao-yh20/MemPrompt">MemPrompt</a> <code>c2a6451</code>，IJCAI 2025</td>
+<td>Food-101 约 9.1 万图文对；另有 MM-IMDb、Hateful Memes。</td>
+<td><strong>仅检索模块低，整 ViLT 中</strong>：小 batch + AMP 起测，冻结参数不等于无激活开销。</td>
+<td><strong>中高</strong>。可提取小型 top-k 提示记忆；直接移植整套 ViLT 多层插入较重。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dimlight13/MU_SC_for_VQA">MU_SC_for_VQA</a> <code>7c40d8b</code>，第三方</td>
+<td>CLEVR v1.0：10 万图、约 86.5 万问；非 VQAv2。</td>
+<td><strong>高（复现风险）</strong>：旧 TensorFlow GPU 环境，原仓库也未报告复现到论文精度。</td>
+<td><strong>低</strong>。不建议当正式强对照或混用 VQA 数据口径。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>数据口径。</strong> <a href="https://arxiv.org/abs/1606.06259">MOSI</a>、<a href="https://aclanthology.org/P18-1208/">MOSEI</a>、<a href="https://visualqa.org/download.html">VQAv2 官方下载页</a>、<a href="https://arxiv.org/abs/1212.0402">UCF101</a>、<a href="https://cs.stanford.edu/people/jcjohns/clevr/">CLEVR</a>。Food-101 明确用<strong>带文本的 UPMC</strong>，不是只含图像的 ETH Food-101。本地数过 MemPrompt 的 <code>split.json</code>：61,142/6,846/22,716 条，合计 90,704；按 <code>write_food101.py</code> 跳过无文本条目后元数据口径 90,688，不是实测文件齐全的样本数。</p>
+<h3>关键入口和环境陷阱</h3>
+<ul>
+<li><strong>T/U-DeepSC</strong>：<a href="https://arxiv.org/abs/2209.07689">论文</a>，IEEE TCOM 2024。入口 <code>TDeepSC/tdeepsc_main.py</code>、<code>UDeepSC/udeepsc_main.py</code>；配套 <code>datasets.py</code>、<code>engine.py</code>、<code>model.py</code>、<code>model_util.py</code>（<code>Channels</code>）、<code>channel.py</code>（含功率归一化）。README 推荐 Python 3.8.5；当前 <code>requirements.txt</code> 实际存在，但 <code>transformer==4.26.1</code>、把标准库 <code>pickle</code> 当依赖、<code>torch==1.8.0</code> 等不宜照装。需要 BERT 权重路径、预处理 pickle、VQAv2 的 2048-D bottom-up <code>.npz</code>。<code>UDeepSC</code> 可用 <code>MSA_DATA_DIR</code> 和 <code>BERT_ROOT</code>；<code>TDeepSC</code> 有硬编码权重位置。当前 MSA 输入层写死 visual/acoustic 特征维度 35/74，切 MOSI 时要先验形状。Windows 原生 checkout 的 <code>TDeepSC/Readme.md</code> 与 <code>TDeepSC/readme.md</code> 会撞名；留在 Bash/WSL 流程更省事。本文把检视到的模拟分支称为模拟基线，不把它当成论文中的动态特征选择、量化和统一码本的完整复现。提交里 T 的 MSA forward 调 Rayleigh，U 的 <code>transmit</code> 调 AWGN；公平横比应显式统一信道或分开报。</li>
+<li><strong>LAMMSC</strong>：实际可访问的实现以 <code>LAM-MSC.py</code> 为图像演示，<code>MMA.py</code> 调 CoDi，<code>LKB.py</code> 依赖旧 LangChain/OpenAI 客户端，<code>SCwithCGE.py</code> 需要文本语义信道 checkpoint，<code>CGE.py</code> 单独做信道估计。<code>CoDi/requirement.txt</code> 中包括 <code>transformers==4.26.0</code>、Lightning 1.9，CoDi README 示例使用 PyTorch 1.12.1/CUDA 11.6 并列出 FP16 权重。README 指向的 <code>jiangfeibo/LAMMSC</code> 本次 <code>git ls-remote</code> 为 <code>Repository not found</code>，不能把可访问实现视作未经验证的一键官方环境。</li>
+</ul>
+<h2>3. 最值得拆的三个模块</h2>
+<ol>
+<li><strong>DPL（CVPR 2026）</strong>：<a href="https://cvpr.thecvf.com/virtual/2026/poster/38915">论文</a>；<code>DPL_NoPrompt/clip/modules/missing_aware_head.py</code>。类别原型按当前可用模态分解，改在接收后的 latent 上打分，首选 Food-101 强基线。连续置信度扩展需另做；对 MSA 回归不要直接塞 101 类分类头。仓库顶层说明发布仍在逐步补齐，原环境使用旧 Lightning，存在完整复现摩擦。</li>
+<li><strong>SMCIR（AAAI 2026）</strong>：<a href="https://doi.org/10.1609/aaai.v40i24.39102">论文</a>；<code>models/singleTask/way/c_model.py</code> 中 <code>DMFD</code>/<code>CMCG</code>。DMFD 参考熵、相似度及互信息做样本级诊断，CMCG 用跨模态证据回补；适合 MSA 对照。源代码诊断含 NumPy/SciPy/sklearn 与 <code>.cpu().detach()</code>，不能原样当可微低延迟路由；原数据注入包含序列位置级遮挡，不能换名当整路擦除协议。可用接收端真正能取得的导频估计或置信度替代，移除恒有文本的假设。</li>
+<li><strong>MemPrompt（IJCAI 2025）</strong>：<a href="https://ijcai.org/proceedings/2025/274">论文</a>；<code>src/modules/memory_prompt_module.py::PromptMemory</code>。用可用模态为 query 检索 top-k，并用共享提示补偿，适合局部替代接收端的缺失 token；不要把 ViLT 的整套多层提示搬进收发机。原 README 标注 Python 3.7.13/PyTorch 1.10/CUDA 11.3。</li>
+</ol>
+<p>授权：此处把“可公开读源码”和“有明确可再分发许可”分开。上述三个审查版本未见仓库级 LICENSE；对外发布前单独确认许可或按论文独立重实现。需要明确 MIT 代码的附加备选是 <a href="https://github.com/YetZzzzzz/CMAD">CMAD / ICCV 2025</a>（已查 <code>efc812b</code> 的 MIT LICENSE）；其教师-学生训练成本更高，适合作为 MOSEI 蒸馏对照而不是第一个移植项。</p>
+<h2>4. 六页内的最小实验</h2>
+<ul>
+<li><strong>先区分两种整路缺失。</strong> 源端没有该模态时跳过编码且不发该路符号；链路丢失时先记已发的符号，再在接收端整路擦除。低 SNR 只作用于仍在的路；合成全零不等于擦除，不应把全零送入功率归一化。按样本显式 mask；可观测 mask、估计 SNR 与仿真 oracle 分开报告。</li>
+<li><strong>通信对照必须公平。</strong> 所有方法同 split、同编码器与噪声种子、同总发射功率和复信道使用预算；如果按可用路重分配，给基线相同机会。分别记已发送与成功接收 channel uses，存在发端 mask/预算反馈或导频时计入开销。残余模态质量门控应使用接收端可得信息，而非注入噪声的真值。</li>
+<li><strong>先问方法值不值得继续。</strong> 第一阶段：MOSEI 全模态、每种 drop-one（包含缺文本）、only-one，AWGN SNR <code>{-6, 0, 6, 12}</code> dB；先对比 mask-only + modality dropout、无 SNR 门控、无补偿，再对比联合方法。主指标按 mask 报 Acc-2/MAE 和 worst-mask；另报同预算的参数量和峰值显存。若相对 mask-only 没有稳定增益，不加复杂生成器；若有，再做 Rayleigh 和 Food-101（Acc/最差组合），VQA 只在特征已准备时追加。</li>
+<li><strong>投稿定位。</strong> 标题/摘要可强调“任务导向、失效位置区分、固定符号预算下的可靠性感知接收”，而不是“首次缺模态”或“首次置信度恢复”。强对照用同一收发机上的 DPL 风格原型头，而非直接引用其他信道、特征与缺失分布下的绝对数字。</li>
+</ul>
+</main></html>
