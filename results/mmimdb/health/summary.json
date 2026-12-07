@@ -1,0 +1,171 @@
+{
+  "cache": [
+    {
+      "source_sha256": "490d217a4db6dbb1a19569cb3b26e127f8cd6d2f1dcf9fb2dd0bf42718d2bbf7",
+      "seconds": 15.175281200004974,
+      "rows": 4981,
+      "unmatched": 1506,
+      "ambiguous": 3,
+      "broken_image": 0,
+      "load_peak_mib": 259.6015625,
+      "reserved_peak_mib": 622.0,
+      "vision_revision": "b3428f18dcc7b543470d07f14b4a4157815d1880",
+      "bert_revision": "606e4d55252882ac25ba1f1d1a182075830f5a90"
+    },
+    {
+      "source_sha256": "d2af4ab8cce7d9af201f371ad0579afbaab7d92ed44f27e6de4310eebedad56d",
+      "seconds": 15.380407800003013,
+      "rows": 5001,
+      "unmatched": 1484,
+      "ambiguous": 5,
+      "broken_image": 0,
+      "load_peak_mib": 246.611328125,
+      "reserved_peak_mib": 462.0,
+      "vision_revision": "b3428f18dcc7b543470d07f14b4a4157815d1880",
+      "bert_revision": "606e4d55252882ac25ba1f1d1a182075830f5a90"
+    },
+    {
+      "source_sha256": "9b40068c02b837cb5f20780ceea24b2260e47d8cf13e07a102611e1a008a0c2e",
+      "seconds": 15.113348699997005,
+      "rows": 4959,
+      "unmatched": 1526,
+      "ambiguous": 5,
+      "broken_image": 0,
+      "load_peak_mib": 241.7744140625,
+      "reserved_peak_mib": 472.0,
+      "vision_revision": "b3428f18dcc7b543470d07f14b4a4157815d1880",
+      "bert_revision": "606e4d55252882ac25ba1f1d1a182075830f5a90"
+    },
+    {
+      "source_sha256": "4dc560a513f2f367dac1aa2ac481b8b1c7a5c4aa312d2cb0e67988ea3bdfccfc",
+      "seconds": 15.259769999996934,
+      "rows": 4931,
+      "unmatched": 1551,
+      "ambiguous": 7,
+      "broken_image": 0,
+      "load_peak_mib": 245.2041015625,
+      "reserved_peak_mib": 572.0,
+      "vision_revision": "b3428f18dcc7b543470d07f14b4a4157815d1880",
+      "bert_revision": "606e4d55252882ac25ba1f1d1a182075830f5a90"
+    }
+  ],
+  "counts": {
+    "train": 11881,
+    "dev": 1970,
+    "test": 6021
+  },
+  "genres": [
+    "Action",
+    "Adventure",
+    "Animation",
+    "Biography",
+    "Comedy",
+    "Crime",
+    "Documentary",
+    "Drama",
+    "Family",
+    "Fantasy",
+    "Film-Noir",
+    "History",
+    "Horror",
+    "Music",
+    "Musical",
+    "Mystery",
+    "Romance",
+    "Sci-Fi",
+    "Short",
+    "Sport",
+    "Thriller",
+    "War",
+    "Western"
+  ],
+  "runs": [
+    {
+      "seed": 11,
+      "method": "image",
+      "dev_loss": 0.5001857876777649,
+      "epoch": 3,
+      "threshold": -0.3999999999999999,
+      "max_per_link_energy_error": null,
+      "params": 27927
+    },
+    {
+      "seed": 11,
+      "method": "text",
+      "dev_loss": 0.35043540596961975,
+      "epoch": 3,
+      "threshold": -0.09999999999999987,
+      "max_per_link_energy_error": null,
+      "params": 68887
+    },
+    {
+      "seed": 11,
+      "method": "both",
+      "dev_loss": 0.3307296633720398,
+      "epoch": 3,
+      "threshold": 0.20000000000000018,
+      "max_per_link_energy_error": null,
+      "params": 93463
+    },
+    {
+      "seed": 29,
+      "method": "image",
+      "dev_loss": 0.5014591217041016,
+      "epoch": 3,
+      "threshold": -0.3999999999999999,
+      "max_per_link_energy_error": null,
+      "params": 27927
+    },
+    {
+      "seed": 29,
+      "method": "text",
+      "dev_loss": 0.35191962122917175,
+      "epoch": 3,
+      "threshold": 0.10000000000000009,
+      "max_per_link_energy_error": null,
+      "params": 68887
+    },
+    {
+      "seed": 29,
+      "method": "both",
+      "dev_loss": 0.3344893455505371,
+      "epoch": 3,
+      "threshold": 0.10000000000000009,
+      "max_per_link_energy_error": null,
+      "params": 93463
+    },
+    {
+      "seed": 47,
+      "method": "image",
+      "dev_loss": 0.5006245970726013,
+      "epoch": 3,
+      "threshold": -0.2999999999999998,
+      "max_per_link_energy_error": null,
+      "params": 27927
+    },
+    {
+      "seed": 47,
+      "method": "text",
+      "dev_loss": 0.35020723938941956,
+      "epoch": 3,
+      "threshold": 0.10000000000000009,
+      "max_per_link_energy_error": null,
+      "params": 68887
+    },
+    {
+      "seed": 47,
+      "method": "both",
+      "dev_loss": 0.33223724365234375,
+      "epoch": 3,
+      "threshold": 0.0,
+      "max_per_link_energy_error": null,
+      "params": 93463
+    }
+  ],
+  "seconds": 14.239063500004704,
+  "tx_symbols": null,
+  "tx_energy": null,
+  "peak_alloc_mib": 143.99462890625,
+  "peak_reserved_mib": 166.0,
+  "noise_draws": 3
+}

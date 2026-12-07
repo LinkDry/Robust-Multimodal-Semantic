@@ -1,0 +1,147 @@
+{
+  "provenance": {
+    "sha256": {
+      "train": "6971db326c6cbc691de51d42ff45d83ab4d5d5afea0ccdea80c95d641b996c95",
+      "dev": "c10aefa1c10e249425d94ac9f9a1637acb7df93e1c9225af54b581daaf193b55",
+      "test": "eece5e30d98b1d3de3088611225da4a78a051849aad816b1e08aaddc51ec00d3"
+    },
+    "video_overlap": 0,
+    "original_counts": {
+      "train": 16315,
+      "dev": 1871,
+      "test": 4654
+    },
+    "used_counts": {
+      "train": 16315,
+      "dev": 1871,
+      "test": 4654
+    },
+    "video_counts": {
+      "train": 2247,
+      "dev": 300,
+      "test": 675
+    },
+    "text_features": {
+      "model": "google/bert_uncased_L-4_H-512_A-8",
+      "revision": "606e4d55252882ac25ba1f1d1a182075830f5a90",
+      "hidden_size": 512,
+      "normalization": "train z-score"
+    }
+  },
+  "torch_version": "2.14.0+cu130",
+  "numpy_version": "2.4.6",
+  "device": "cuda",
+  "epochs": 24,
+  "probe_epochs": 12,
+  "batch": 256,
+  "limit": 0,
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "bootstrap_draws": 2000,
+  "data_uses": 16,
+  "source_outages": 1,
+  "pilot_uses": 0,
+  "complex_unit_energy": 1,
+  "total_tx_energy": 16,
+  "data_path": "runs\\pilot\\data",
+  "feature_widths": [
+    512,
+    35,
+    74
+  ],
+  "bert_cache": "runs\\bert-check\\mosei-bert-small.npz",
+  "fixed_priority": [
+    "text",
+    "audio",
+    "vision"
+  ],
+  "clean_unimodal_dev_scores": {
+    "11": [
+      {
+        "acc2": 0.7760778859527121,
+        "mae": 0.6153660133791633
+      },
+      {
+        "acc2": 0.650904033379694,
+        "mae": 0.77917853627555
+      },
+      {
+        "acc2": 0.6363004172461753,
+        "mae": 0.7752185726029582
+      }
+    ],
+    "29": [
+      {
+        "acc2": 0.780250347705146,
+        "mae": 0.6227534256083069
+      },
+      {
+        "acc2": 0.6411682892906815,
+        "mae": 0.7802754915645421
+      },
+      {
+        "acc2": 0.6349095966620306,
+        "mae": 0.7770396317133829
+      }
+    ],
+    "47": [
+      {
+        "acc2": 0.7878998609179416,
+        "mae": 0.6139737339197539
+      },
+      {
+        "acc2": 0.6460361613351877,
+        "mae": 0.7794557533847623
+      },
+      {
+        "acc2": 0.6376912378303199,
+        "mae": 0.7759108514854021
+      }
+    ]
+  },
+  "policy_access": "Dev schedules frozen before test; Oracle assumes Tx has outage/SNR state and Rx knows slot ownership at zero signaling or CSI cost. Decoder does not use SNR.",
+  "dev_noise_seed": 9019,
+  "test_noise_seed": 18937,
+  "dev_budget_audit": {
+    "11": {
+      "min_total_uses": 16,
+      "max_total_uses": 16,
+      "max_abs_energy_error": 1.9073486328125e-06
+    },
+    "29": {
+      "min_total_uses": 16,
+      "max_total_uses": 16,
+      "max_abs_energy_error": 1.9073486328125e-06
+    },
+    "47": {
+      "min_total_uses": 16,
+      "max_total_uses": 16,
+      "max_abs_energy_error": 1.9073486328125e-06
+    }
+  },
+  "test_budget_audit": {
+    "11": {
+      "min_total_uses": 16,
+      "max_total_uses": 16,
+      "max_abs_energy_error": 1.9073486328125e-06
+    },
+    "29": {
+      "min_total_uses": 16,
+      "max_total_uses": 16,
+      "max_abs_energy_error": 1.9073486328125e-06
+    },
+    "47": {
+      "min_total_uses": 16,
+      "max_total_uses": 16,
+      "max_abs_energy_error": 1.9073486328125e-06
+    }
+  },
+  "test_non_neutral": 3629,
+  "elapsed_seconds": 41.35546819999581,
+  "cuda_device": "NVIDIA GeForce RTX 5060 Ti",
+  "peak_allocated_mib": 233.84716796875,
+  "peak_reserved_mib": 254.0
+}

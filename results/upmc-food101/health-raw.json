@@ -1,0 +1,102 @@
+{
+  "counts": {
+    "train": 7244,
+    "val": 1201,
+    "test": 3214
+  },
+  "cross_split_duplicate_hashes": 28,
+  "dropped_duplicate_rows": 57,
+  "title_contains_test": 0.709085252022402,
+  "scores": {
+    "image": 0.6619995851483095,
+    "text": 0.7751503837378138,
+    "joint_clean": 0.8654843393486829
+  },
+  "health_details": [
+    {
+      "seed": 11,
+      "method": "image",
+      "epoch": 6,
+      "dev_acc": 0.6711074113845825,
+      "energy_error": null,
+      "test_top1": 0.6614810205351587
+    },
+    {
+      "seed": 29,
+      "method": "image",
+      "epoch": 6,
+      "dev_acc": 0.6835970282554626,
+      "energy_error": null,
+      "test_top1": 0.6621032980709396
+    },
+    {
+      "seed": 47,
+      "method": "image",
+      "epoch": 5,
+      "dev_acc": 0.67194002866745,
+      "energy_error": null,
+      "test_top1": 0.6624144368388302
+    },
+    {
+      "seed": 11,
+      "method": "text",
+      "epoch": 7,
+      "dev_acc": 0.7885095477104187,
+      "energy_error": null,
+      "test_top1": 0.7734909769757312
+    },
+    {
+      "seed": 29,
+      "method": "text",
+      "epoch": 7,
+      "dev_acc": 0.7843464016914368,
+      "energy_error": null,
+      "test_top1": 0.7775357809583074
+    },
+    {
+      "seed": 47,
+      "method": "text",
+      "epoch": 6,
+      "dev_acc": 0.7801831960678101,
+      "energy_error": null,
+      "test_top1": 0.7744243932794026
+    },
+    {
+      "seed": 11,
+      "method": "joint_clean",
+      "epoch": 15,
+      "dev_acc": 0.8892589211463928,
+      "energy_error": null,
+      "test_top1": 0.865588052271313
+    },
+    {
+      "seed": 29,
+      "method": "joint_clean",
+      "epoch": 16,
+      "dev_acc": 0.8892589211463928,
+      "energy_error": null,
+      "test_top1": 0.8634100808960796
+    },
+    {
+      "seed": 47,
+      "method": "joint_clean",
+      "epoch": 15,
+      "dev_acc": 0.8809325695037842,
+      "energy_error": null,
+      "test_top1": 0.8674548848786559
+    }
+  ],
+  "fusion_gain": 0.09033395561086911,
+  "fusion_ci": [
+    0.07912518149761459,
+    0.10194980294544699
+  ],
+  "passed": false,
+  "redacted": false,
+  "gate": {
+    "max_gap": 0.1,
+    "min_gain": 0.02,
+    "require_ci_lower_positive": true
+  },
+  "peak_reserved_mib": 144.0
+}

@@ -1,0 +1,30 @@
+{
+  "model": "google/bert_uncased_L-4_H-512_A-8",
+  "revision": "606e4d55252882ac25ba1f1d1a182075830f5a90",
+  "batch": 64,
+  "limit_wordpieces": 96,
+  "inference_dtype": "torch.float16",
+  "parameters": 28763648,
+  "splits": {
+    "train": {
+      "rows": 16315,
+      "seconds_encode": 18.848729799996363,
+      "truncated": 33
+    },
+    "dev": {
+      "rows": 1871,
+      "seconds_encode": 0.3003656000000774,
+      "truncated": 2
+    },
+    "test": {
+      "rows": 4654,
+      "seconds_encode": 0.6479553999961354,
+      "truncated": 13
+    }
+  },
+  "extraction_seconds": 22.056272000001627,
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "peak_alloc_mib": 154.974609375,
+  "peak_reserved_mib": 276.0,
+  "cache_bytes": 24396044
+}
