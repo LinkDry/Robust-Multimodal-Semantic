@@ -1,0 +1,4 @@
+split,nominal,metadata_zip_match,missing_title_key,blank_title,missing_zip_basename,ambiguous_zip_basename,zip_role_or_category_mismatch,selected,decoded_cached,failed_or_absent_cache,excluded_cross_split_sha256,retained,not_selected,total_image_zip_record_bytes,present_full_record_bytes_in_local_ranges,records_outside_full_local_ranges
+train,61142,61127,15,0,0,0,0,7272,7272,0,28,7244,53855,5567154649,931795952,50871
+val,6846,6845,1,0,0,0,0,1212,1212,0,11,1201,5633,625825406,129391699,5451
+test,22716,22716,0,0,0,0,0,3232,3232,0,18,3214,19484,2057970034,300007408,19484

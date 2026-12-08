@@ -63,10 +63,10 @@ def health_gate(image, text, joint, gain_interval, max_gap=.10):
     return bool(abs(image - text) <= max_gap and joint - max(image, text) >= .02 and gain_interval[0] > 0)
 
 
-def paired_link_contrasts(correct, identities):
+def paired_link_contrasts(correct, identities, reference='joint', baselines=('single', 'symmetric')):
     contrasts = {}
-    for baseline in ('single', 'symmetric'):
-        difference = correct['joint'].astype(float) - correct[baseline]
+    for baseline in baselines:
+        difference = correct[reference].astype(float) - correct[baseline]
         groups = {outage: difference[:, index:index+1] for index, outage in enumerate(OUTAGES)}
         groups['average_erasure'] = difference[:, 1:]
         contrasts[baseline] = {
@@ -197,6 +197,14 @@ def load_features(cache, target_text):
     return result,audit
 
 
+def outage_losses(model, noisy, targets):
+    losses = []
+    for outage in range(len(OUTAGES)):
+        condition = torch.full_like(targets, outage)
+        losses.append(F.cross_entropy(model.receive(noisy, masks(condition)), targets))
+    return torch.stack(losses)
+
+
 def fit(splits, method, seed, swap=False):
     torch.manual_seed(seed)
     train, target, _ = splits['train']
@@ -204,10 +212,12 @@ def fit(splits, method, seed, swap=False):
     test, _, _ = splits['test']
     if swap:
         train,validation,test=train[::-1],validation[::-1],test[::-1]
-    is_link=method in METHODS
+    is_link=method in (*METHODS, 'targeted', 'joint_matched')
+    all_losses = method in ('targeted', 'joint_matched')
     use = {'image':(0,), 'text':(1,), 'joint_clean':(0,1)}.get(method,())
     dims = tuple(array.shape[-1] for array in train)
-    model = (Codec(dims,101,method) if is_link else mlp(sum(dims[index] for index in use),128,101)).cuda()
+    codec_method = 'joint' if method == 'joint_matched' else method
+    model = (Codec(dims,101,codec_method) if is_link else mlp(sum(dims[index] for index in use),128,101)).cuda()
     optimizer = torch.optim.AdamW(model.parameters(),lr=.002,weight_decay=.02)
     rng=torch.Generator(device='cuda').manual_seed(seed+2490)
     minimum=float('inf')
@@ -220,10 +230,17 @@ def fit(splits, method, seed, swap=False):
                 snr=torch.empty(len(idx),device='cuda').uniform_(-6.,12.,generator=rng)
                 noise=torch.randn(waveform.shape,device='cuda',generator=rng)
                 codes=torch.randint(3,(len(idx),),device='cuda',generator=rng)
-                logits=model.receive(add_noise(waveform,snr,noise),masks(codes))
+                noisy = add_noise(waveform, snr, noise)
+                if all_losses:
+                    loss = outage_losses(model, noisy, target[idx]).mean()
+                else:
+                    loss = F.cross_entropy(model.receive(noisy, masks(codes)), target[idx])
             else:
                 logits=model(torch.cat([features[index] for index in use],dim=1))
-            loss=F.cross_entropy(logits,target[idx]);optimizer.zero_grad(set_to_none=True);loss.backward();optimizer.step()
+                loss = F.cross_entropy(logits, target[idx])
+            optimizer.zero_grad(set_to_none=True)
+            loss.backward()
+            optimizer.step()
         model.eval()
         with torch.no_grad():
             preds=sweep(model,validation,812,1)[0] if is_link else model(torch.cat([validation[index] for index in use],1)).cpu()
@@ -241,7 +258,9 @@ def fit(splits, method, seed, swap=False):
         else:
             energy_error=None
             logits=model(torch.cat([test[index] for index in use],dim=1)).cpu()
-    return logits.argmax(-1).numpy(),dict(seed=seed,method=method,epoch=best_epoch,dev_acc=dev_acc,energy_error=energy_error)
+    return logits.argmax(-1).numpy(),dict(seed=seed, method=method, epoch=best_epoch, dev_acc=dev_acc,
+                                        energy_error=energy_error, parameters=sum(param.numel() for param in model.parameters()),
+                                        loss_schedule='joint_all_outages' if all_losses else 'original')
 
 
 def experiment(args):
@@ -275,14 +294,16 @@ def experiment(args):
         return
 
     strongest=max(('image','text'),key=lambda name:np.mean([row['dev_acc'] for row in records if row['method']==name]))
+    methods = (*METHODS, 'targeted', 'joint_matched') if args.targeted else METHODS
     rows, correct, fits=[],{},[]
-    for method in METHODS:
+    for method in methods:
         measurements=[]
         for seed in SEEDS:
             predictions, config=fit(splits,method,seed,swap=method=='single' and strongest=='image')
             fits.append(config)
             measurements.append(predictions==labels)
         correct[method]=np.stack(measurements)
+        print(f'Finished {method} ({len(SEEDS)} seeds)', flush=True)
         for area,outage in enumerate(OUTAGES):
             for snr_index,snr in enumerate(SNRS):
                 rows.append(dict(method=method,outage=outage,snr=snr,top1=float(correct[method][:,area,snr_index].mean())))
@@ -291,13 +312,16 @@ def experiment(args):
     np.savez_compressed(args.output/'link.npz',labels=labels,ids=identities,**correct)
     contrasts = paired_link_contrasts(correct, identities)
     aggregates={method:{outage:float(array[:,idx].mean()) for idx,outage in enumerate(OUTAGES)} for method,array in correct.items()}
-    for method in METHODS:
+    for method in methods:
         aggregates[method]['average_erasure']=float(correct[method][:,1:].mean())
     summary=dict(used_complex_symbols=2*USES,total_energy=2*USES,strongest_dev=strongest,fits=fits,results=aggregates,
                  seeds=SEEDS,snrs=SNRS,outages=OUTAGES,noise_draws=3,bootstrap_draws=2000,
                  peak_reserved_mib=torch.cuda.max_memory_reserved()/2**20,paired_contrasts=contrasts,
                  joint_minus_symmetric_erasure=contrasts['symmetric']['average_erasure']['delta'],
                  pair_ci95=contrasts['symmetric']['average_erasure']['ci95'])
+    if args.targeted:
+        summary['targeted_contrasts'] = paired_link_contrasts(
+            correct, identities, reference='targeted', baselines=(*METHODS, 'joint_matched'))
     (args.output/'link.json').write_text(json.dumps(summary,indent=2),encoding='utf8')
     print(json.dumps(summary,ensure_ascii=False),flush=True)
 
@@ -314,6 +338,7 @@ if __name__=='__main__':
         run.add_argument('--'+name,type=Path,required=True)
     run.add_argument('--redacted',action='store_true')
     run.add_argument('--max-gap-pp',type=float,default=10.,help='Maximum single-modality gap in percentage points')
+    run.add_argument('--targeted', action='store_true', help='Also compare two directional heads and a matched-loss shared head')
     options=parser.parse_args()
     if options.action == 'run' and not 0 <= options.max_gap_pp <= 100:
         parser.error('--max-gap-pp must be in [0, 100]')

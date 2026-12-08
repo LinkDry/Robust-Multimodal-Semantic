@@ -1,0 +1,4 @@
+split,published_and_reference,mirror_signature_not_seen_ids,mirror_signature_ambiguous_ids,unique_matched_reference_ids,retained,not_retained
+train,15552,3661,10,11881,11881,3671
+dev,2608,636,2,1970,1970,638
+test,7799,1768,10,6021,6021,1778

@@ -1,0 +1,5 @@
+# Preserve the bytes of archived tables and provenance hashes across platforms.
+results/**/*.csv -text
+results/**/*.json -text
+figures/*.csv -text
+figures/*.json -text

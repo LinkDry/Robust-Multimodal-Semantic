@@ -1,0 +1,31 @@
+{
+  "published_total": 25959,
+  "parquet_mirror_revision": "9684dc8600b50879c507c6246b4d622817d66530",
+  "id_text_mirror_revision": "9ffef18ddf12a166151691df7f7ab78bc8bd993b",
+  "memprompt_split_local_sha256": "aa8706a998d8b323dd2d1e84e893406be05e9062d7a9274b03577199ad3c7024",
+  "reference_id_total": 25959,
+  "reference_distinct_plot_label_signatures": 25945,
+  "reference_duplicate_signature_groups": 12,
+  "reference_ids_in_nonunique_plot_label_signature_groups": 26,
+  "parquet_rows_unmatched_by_reason": {
+    "no_same_normalized_plot": 6066,
+    "many_same_plot_different_labels": 1
+  },
+  "parquet_missing_required_fields_by_field": {},
+  "accepted_ids_repeated_across_shards": 0,
+  "parquet_exact_image_sha256_duplicate_groups_all_nonempty": 63,
+  "accepted_exact_image_sha256_duplicate_groups": 45,
+  "accepted_exact_image_sha256_duplicate_rows": 111,
+  "accepted_exact_image_sha256_cross_split_groups": 35,
+  "accepted_exact_image_sha256_cross_split_rows": 91,
+  "accepted_cross_split_exact_image_sha256_groups_not_filtered_by_pilot": true,
+  "raw_tar_gz_bytes_archive_reported": 8693248518,
+  "hdf5_bytes_archive_reported": 15641130233,
+  "metadata_npy_bytes_archive_reported": 64463640,
+  "publisher_archives_not_full_downloaded_or_hash_verified": true,
+  "accepted_exact_image_sha256_cross_split_rows_by_split": {
+    "dev": 15,
+    "test": 33,
+    "train": 43
+  }
+}

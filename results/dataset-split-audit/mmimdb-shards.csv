@@ -1,0 +1,5 @@
+shard,bytes,sha256,mirror_rows,missing_required_fields,no_exact_match,nonunique_reference_match,repeated_id_in_shard,broken_image_after_unique_match,accepted
+train-00000-of-00004.parquet,482973565,490d217a4db6dbb1a19569cb3b26e127f8cd6d2f1dcf9fb2dd0bf42718d2bbf7,6490,0,1506,3,0,0,4981
+train-00001-of-00004.parquet,481511994,d2af4ab8cce7d9af201f371ad0579afbaab7d92ed44f27e6de4310eebedad56d,6490,0,1484,5,0,0,5001
+train-00002-of-00004.parquet,482192822,9b40068c02b837cb5f20780ceea24b2260e47d8cf13e07a102611e1a008a0c2e,6490,0,1526,5,0,0,4959
+train-00003-of-00004.parquet,479076345,4dc560a513f2f367dac1aa2ac481b8b1c7a5c4aa312d2cb0e67988ea3bdfccfc,6489,0,1551,7,0,0,4931

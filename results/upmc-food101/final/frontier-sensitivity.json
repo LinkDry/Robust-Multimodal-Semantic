@@ -1,0 +1,548 @@
+{
+  "method": "95% centered maximum-absolute-deviation paired pixel-cluster bootstrap over 12 grid competitors \u00d7 5 endpoints",
+  "caveat": "Conditional on 3 trained seeds and matching channel draws; exploratory, not a new training-seed population or a registered confirmation.",
+  "full": {
+    "samples": 22614,
+    "image_hash_clusters": 22307,
+    "tested_contrasts": 60,
+    "simultaneous_half_width_pp": 0.36830365102853513,
+    "minimum_lower_bound_by_endpoint_pp": {
+      "none": 0.2033677816142525,
+      "image": 0.5025924506978878,
+      "text": 1.4686852349121633,
+      "average_erasure": 1.1690306453267763,
+      "worst_erasure": 1.4686852349121633
+    },
+    "minimum_lower_bound_pp": 0.2033677816142525,
+    "all_positive": true,
+    "summary": {
+      "awgn_8_0_mask": {
+        "none": 58.597918693433535,
+        "image": 45.47170877430882,
+        "text": 37.27914369662842,
+        "average_erasure": 41.375426235468616,
+        "worst_erasure": 37.27914369662842
+      },
+      "awgn_7_1_single": {
+        "none": 58.08225976042254,
+        "image": 45.27738470760457,
+        "text": 39.91406503345984,
+        "average_erasure": 42.5957248705322,
+        "worst_erasure": 39.91406503345984
+      },
+      "awgn_7_1_symmetric": {
+        "none": 56.979697925571195,
+        "image": 44.9193223470219,
+        "text": 39.689769366076064,
+        "average_erasure": 42.304545856548984,
+        "worst_erasure": 39.689769366076064
+      },
+      "awgn_7_1_targeted": {
+        "none": 58.8457985711889,
+        "image": 46.92287471870892,
+        "text": 40.967001758988744,
+        "average_erasure": 43.94493823884883,
+        "worst_erasure": 40.967001758988744
+      },
+      "awgn_6_2_single": {
+        "none": 57.536629226731286,
+        "image": 44.749442331692244,
+        "text": 42.05691164765189,
+        "average_erasure": 43.40317698967206,
+        "worst_erasure": 42.05691164765189
+      },
+      "awgn_6_2_symmetric": {
+        "none": 55.71216945255048,
+        "image": 45.17272977408317,
+        "text": 42.37652683195276,
+        "average_erasure": 43.77462830301797,
+        "worst_erasure": 42.37652683195276
+      },
+      "awgn_6_2_targeted": {
+        "none": 59.671860106324026,
+        "image": 48.46788616687825,
+        "text": 43.54885862248518,
+        "average_erasure": 46.008372394681714,
+        "worst_erasure": 43.54885862248518
+      },
+      "awgn_6_2_joint": {
+        "none": 59.21626720910182,
+        "image": 47.26902213967733,
+        "text": 42.49886992325288,
+        "average_erasure": 44.88394603146511,
+        "worst_erasure": 42.49886992325288
+      },
+      "awgn_6_2_joint_matched": {
+        "none": 59.26454113970582,
+        "image": 47.646369505615816,
+        "text": 42.99266432789903,
+        "average_erasure": 45.31951691675742,
+        "worst_erasure": 42.99266432789903
+      },
+      "awgn_5_3_single": {
+        "none": 57.63256291579339,
+        "image": 45.033189862720015,
+        "text": 44.008750724722724,
+        "average_erasure": 44.52097029372137,
+        "worst_erasure": 44.008750724722724
+      },
+      "awgn_5_3_symmetric": {
+        "none": 54.38924265204291,
+        "image": 44.51016086396816,
+        "text": 43.52478307439818,
+        "average_erasure": 44.01747196918316,
+        "worst_erasure": 43.52478307439818
+      },
+      "awgn_5_3_targeted": {
+        "none": 59.34069848569553,
+        "image": 48.101102561834765,
+        "text": 44.995602527441186,
+        "average_erasure": 46.54835254463797,
+        "worst_erasure": 44.995602527441186
+      },
+      "awgn_4_4_single": {
+        "none": 57.18741094503733,
+        "image": 44.94008136552545,
+        "text": 44.777202912649905,
+        "average_erasure": 44.85864213908768,
+        "worst_erasure": 44.777202912649905
+      },
+      "awgn_4_4_symmetric": {
+        "none": 54.23140041075705,
+        "image": 44.382658726649154,
+        "text": 44.23943378241611,
+        "average_erasure": 44.31104625453263,
+        "worst_erasure": 44.23943378241611
+      },
+      "awgn_4_4_targeted": {
+        "none": 60.24353153896681,
+        "image": 49.338782268604675,
+        "text": 46.832591413381884,
+        "average_erasure": 48.08568684099328,
+        "worst_erasure": 46.832591413381884
+      },
+      "awgn_4_4_joint": {
+        "none": 60.41353438872468,
+        "image": 49.931949726324994,
+        "text": 47.284867781020694,
+        "average_erasure": 48.60840875367284,
+        "worst_erasure": 47.284867781020694
+      },
+      "awgn_4_4_joint_matched": {
+        "none": 61.199306231143446,
+        "image": 50.61503198608565,
+        "text": 47.94313748611997,
+        "average_erasure": 49.27908473610281,
+        "worst_erasure": 47.94313748611997
+      }
+    }
+  },
+  "not_in_pilot": {
+    "samples": 19400,
+    "image_hash_clusters": 19150,
+    "tested_contrasts": 60,
+    "simultaneous_half_width_pp": 0.39427206291922623,
+    "minimum_lower_bound_by_endpoint_pp": {
+      "none": 0.17760651669141403,
+      "image": 0.45996619595816135,
+      "text": 1.4015469519717403,
+      "average_erasure": 1.104868830551398,
+      "worst_erasure": 1.4015469519717403
+    },
+    "minimum_lower_bound_pp": 0.17760651669141403,
+    "all_positive": true,
+    "summary": {
+      "awgn_8_0_mask": {
+        "none": 58.66981672393948,
+        "image": 45.62399770904912,
+        "text": 37.284364261168434,
+        "average_erasure": 41.45418098510878,
+        "worst_erasure": 37.284364261168434
+      },
+      "awgn_7_1_single": {
+        "none": 58.17196449026234,
+        "image": 45.40177548682673,
+        "text": 39.94931271477672,
+        "average_erasure": 42.67554410080172,
+        "worst_erasure": 39.94931271477672
+      },
+      "awgn_7_1_symmetric": {
+        "none": 57.03064146620774,
+        "image": 45.063287514318304,
+        "text": 39.766752577319544,
+        "average_erasure": 42.41502004581893,
+        "worst_erasure": 39.766752577319544
+      },
+      "awgn_7_1_targeted": {
+        "none": 58.86841351660838,
+        "image": 47.07646048109947,
+        "text": 40.953751431844076,
+        "average_erasure": 44.015105956471764,
+        "worst_erasure": 40.953751431844076
+      },
+      "awgn_6_2_single": {
+        "none": 57.642754868268995,
+        "image": 44.887027491408986,
+        "text": 42.12385452462774,
+        "average_erasure": 43.505441008018366,
+        "worst_erasure": 42.12385452462774
+      },
+      "awgn_6_2_symmetric": {
+        "none": 55.74269759450085,
+        "image": 45.26932989690711,
+        "text": 42.40922107674673,
+        "average_erasure": 43.83927548682692,
+        "worst_erasure": 42.40922107674673
+      },
+      "awgn_6_2_targeted": {
+        "none": 59.72923825887623,
+        "image": 48.555985108820195,
+        "text": 43.59765177548668,
+        "average_erasure": 46.07681844215344,
+        "worst_erasure": 43.59765177548668
+      },
+      "awgn_6_2_joint": {
+        "none": 59.329180985107364,
+        "image": 47.36669530355099,
+        "text": 42.538373424971375,
+        "average_erasure": 44.95253436426119,
+        "worst_erasure": 42.538373424971375
+      },
+      "awgn_6_2_joint_matched": {
+        "none": 59.284507445588886,
+        "image": 47.750286368842815,
+        "text": 43.00243413516619,
+        "average_erasure": 45.3763602520045,
+        "worst_erasure": 43.00243413516619
+      },
+      "awgn_5_3_single": {
+        "none": 57.73310423825784,
+        "image": 45.16680985108798,
+        "text": 44.07560137457001,
+        "average_erasure": 44.621205612828994,
+        "worst_erasure": 44.07560137457001
+      },
+      "awgn_5_3_symmetric": {
+        "none": 54.429123711338946,
+        "image": 44.54481672394037,
+        "text": 43.54052119129422,
+        "average_erasure": 44.042668957617295,
+        "worst_erasure": 43.54052119129422
+      },
+      "awgn_5_3_targeted": {
+        "none": 59.447594501716964,
+        "image": 48.2077605956473,
+        "text": 45.05197594501736,
+        "average_erasure": 46.62986827033233,
+        "worst_erasure": 45.05197594501736
+      },
+      "awgn_4_4_single": {
+        "none": 57.26145475372165,
+        "image": 45.05398052691852,
+        "text": 44.821019473081336,
+        "average_erasure": 44.93749999999993,
+        "worst_erasure": 44.821019473081336
+      },
+      "awgn_4_4_symmetric": {
+        "none": 54.27247995417983,
+        "image": 44.42697594501721,
+        "text": 44.28321878579622,
+        "average_erasure": 44.35509736540671,
+        "worst_erasure": 44.28321878579622
+      },
+      "awgn_4_4_targeted": {
+        "none": 60.30111683848687,
+        "image": 49.41022336769758,
+        "text": 46.84779495990833,
+        "average_erasure": 48.129009163802955,
+        "worst_erasure": 46.84779495990833
+      },
+      "awgn_4_4_joint": {
+        "none": 60.46148339060547,
+        "image": 49.99441580756026,
+        "text": 47.30770332187879,
+        "average_erasure": 48.651059564719525,
+        "worst_erasure": 47.30770332187879
+      },
+      "awgn_4_4_joint_matched": {
+        "none": 61.273625429552204,
+        "image": 50.716351660939665,
+        "text": 47.97336769759504,
+        "average_erasure": 49.34485967926735,
+        "worst_erasure": 47.97336769759504
+      }
+    }
+  },
+  "title_disjoint": {
+    "samples": 18802,
+    "image_hash_clusters": 18574,
+    "tested_contrasts": 60,
+    "simultaneous_half_width_pp": 0.47072193858389644,
+    "minimum_lower_bound_by_endpoint_pp": {
+      "none": -0.045973980328878006,
+      "image": 0.6996618267366262,
+      "text": 1.0375395938772374,
+      "average_erasure": 0.9709834355487704,
+      "worst_erasure": 1.0375395938772374
+    },
+    "minimum_lower_bound_pp": -0.045973980328878006,
+    "all_positive": false,
+    "summary": {
+      "awgn_8_0_mask": {
+        "none": 57.01668853195198,
+        "image": 42.153612499852315,
+        "text": 37.507534659433404,
+        "average_erasure": 39.83057357964286,
+        "worst_erasure": 37.507534659433404
+      },
+      "awgn_7_1_single": {
+        "none": 56.1722157217309,
+        "image": 41.96495053717676,
+        "text": 39.63895684856234,
+        "average_erasure": 40.80195369286955,
+        "worst_erasure": 39.63895684856234
+      },
+      "awgn_7_1_symmetric": {
+        "none": 55.33217506411782,
+        "image": 42.00395348012595,
+        "text": 39.487968183053866,
+        "average_erasure": 40.74596083158991,
+        "worst_erasure": 39.487968183053866
+      },
+      "awgn_7_1_targeted": {
+        "none": 57.12837877767031,
+        "image": 43.85452493233569,
+        "text": 40.89606306657672,
+        "average_erasure": 42.37529399945621,
+        "worst_erasure": 40.89606306657672
+      },
+      "awgn_6_2_single": {
+        "none": 55.35049462822983,
+        "image": 41.437524376839335,
+        "text": 41.32672056164232,
+        "average_erasure": 41.38212246924083,
+        "worst_erasure": 41.32672056164232
+      },
+      "awgn_6_2_symmetric": {
+        "none": 53.99942677492834,
+        "image": 42.804695717949606,
+        "text": 41.58083064449406,
+        "average_erasure": 42.192763181221835,
+        "worst_erasure": 41.58083064449406
+      },
+      "awgn_6_2_targeted": {
+        "none": 57.93015518443554,
+        "image": 45.74439480433511,
+        "text": 43.23697833563791,
+        "average_erasure": 44.4906865699865,
+        "worst_erasure": 43.23697833563791
+      },
+      "awgn_6_2_joint": {
+        "none": 57.43774302970001,
+        "image": 44.52732569821167,
+        "text": 42.18330792232495,
+        "average_erasure": 43.355316810268306,
+        "worst_erasure": 42.18330792232495
+      },
+      "awgn_6_2_joint_matched": {
+        "none": 57.49477005992203,
+        "image": 44.812608587738445,
+        "text": 42.674390431278084,
+        "average_erasure": 43.74349950950827,
+        "worst_erasure": 42.674390431278084
+      },
+      "awgn_5_3_single": {
+        "none": 55.22329184838419,
+        "image": 41.79711969175864,
+        "text": 42.917567871030066,
+        "average_erasure": 42.35734378139435,
+        "worst_erasure": 41.79711969175864
+      },
+      "awgn_5_3_symmetric": {
+        "none": 52.75473058421554,
+        "image": 42.62785282889542,
+        "text": 42.42146225578834,
+        "average_erasure": 42.524657542341885,
+        "worst_erasure": 42.42146225578834
+      },
+      "awgn_5_3_targeted": {
+        "none": 57.56317294850326,
+        "image": 45.53962935385143,
+        "text": 44.38342847687592,
+        "average_erasure": 44.96152891536367,
+        "worst_erasure": 44.38342847687592
+      },
+      "awgn_4_4_single": {
+        "none": 54.58639151863163,
+        "image": 41.68941838338691,
+        "text": 43.228409507262704,
+        "average_erasure": 42.4589139453248,
+        "worst_erasure": 41.68941838338691
+      },
+      "awgn_4_4_symmetric": {
+        "none": 52.59340022928916,
+        "image": 42.89481615430967,
+        "text": 42.78120530912784,
+        "average_erasure": 42.838010731718754,
+        "worst_erasure": 42.78120530912784
+      },
+      "awgn_4_4_targeted": {
+        "none": 58.35490314269056,
+        "image": 46.91477856965563,
+        "text": 45.891690009337054,
+        "average_erasure": 46.40323428949634,
+        "worst_erasure": 45.891690009337054
+      },
+      "awgn_4_4_joint": {
+        "none": 58.60797905659979,
+        "image": 47.584920043966925,
+        "text": 46.46890401730317,
+        "average_erasure": 47.026912030635046,
+        "worst_erasure": 46.46890401730317
+      },
+      "awgn_4_4_joint_matched": {
+        "none": 59.329090285902154,
+        "image": 48.15164462409443,
+        "text": 47.176127835100786,
+        "average_erasure": 47.66388622959761,
+        "worst_erasure": 47.176127835100786
+      }
+    }
+  },
+  "not_in_pilot_and_title_disjoint": {
+    "samples": 16110,
+    "image_hash_clusters": 15922,
+    "tested_contrasts": 60,
+    "simultaneous_half_width_pp": 0.5030333594422405,
+    "minimum_lower_bound_by_endpoint_pp": {
+      "none": -0.0935223586836631,
+      "image": 0.6372176923542778,
+      "text": 0.9510324381989659,
+      "average_erasure": 0.8951665164110605,
+      "worst_erasure": 0.9510324381989659
+    },
+    "minimum_lower_bound_pp": -0.0935223586836631,
+    "all_positive": false,
+    "summary": {
+      "awgn_8_0_mask": {
+        "none": 57.05824539623349,
+        "image": 42.22532588454376,
+        "text": 37.5284502379474,
+        "average_erasure": 39.87688806124558,
+        "worst_erasure": 37.5284502379474
+      },
+      "awgn_7_1_single": {
+        "none": 56.22353265742399,
+        "image": 42.01272501551806,
+        "text": 39.69532381543562,
+        "average_erasure": 40.854024415476836,
+        "worst_erasure": 39.69532381543562
+      },
+      "awgn_7_1_symmetric": {
+        "none": 55.33674736188642,
+        "image": 42.09152355334835,
+        "text": 39.54858955790055,
+        "average_erasure": 40.820056555624454,
+        "worst_erasure": 39.54858955790055
+      },
+      "awgn_7_1_targeted": {
+        "none": 57.09255810745475,
+        "image": 43.93113318159861,
+        "text": 40.8535071384233,
+        "average_erasure": 42.392320160010954,
+        "worst_erasure": 40.8535071384233
+      },
+      "awgn_6_2_single": {
+        "none": 55.4138216428711,
+        "image": 41.504758948892864,
+        "text": 41.39147527415681,
+        "average_erasure": 41.44811711152484,
+        "worst_erasure": 41.39147527415681
+      },
+      "awgn_6_2_symmetric": {
+        "none": 53.98096420442723,
+        "image": 42.847265328643225,
+        "text": 41.579246844609905,
+        "average_erasure": 42.21325608662656,
+        "worst_erasure": 41.579246844609905
+      },
+      "awgn_6_2_targeted": {
+        "none": 57.94209945513399,
+        "image": 45.78195047934327,
+        "text": 43.282467756396834,
+        "average_erasure": 44.53220911787006,
+        "worst_erasure": 43.282467756396834
+      },
+      "awgn_6_2_joint": {
+        "none": 57.51569073729149,
+        "image": 44.57066004552031,
+        "text": 42.24032691909783,
+        "average_erasure": 43.40549348230907,
+        "worst_erasure": 42.24032691909783
+      },
+      "awgn_6_2_joint_matched": {
+        "none": 57.471549762052,
+        "image": 44.85964549279221,
+        "text": 42.67311538726821,
+        "average_erasure": 43.76638044003021,
+        "worst_erasure": 42.67311538726821
+      },
+      "awgn_5_3_single": {
+        "none": 55.267087385336524,
+        "image": 41.857369473756854,
+        "text": 42.977446720463334,
+        "average_erasure": 42.41740809711009,
+        "worst_erasure": 41.857369473756854
+      },
+      "awgn_5_3_symmetric": {
+        "none": 52.76088006069318,
+        "image": 42.62862956065946,
+        "text": 42.41464928615767,
+        "average_erasure": 42.521639423408566,
+        "worst_erasure": 42.41464928615767
+      },
+      "awgn_5_3_targeted": {
+        "none": 57.64294089247481,
+        "image": 45.57986757707438,
+        "text": 44.425650044830725,
+        "average_erasure": 45.00275881095256,
+        "worst_erasure": 44.425650044830725
+      },
+      "awgn_4_4_single": {
+        "none": 54.606869439270646,
+        "image": 41.73805090006197,
+        "text": 43.238671632526334,
+        "average_erasure": 42.48836126629415,
+        "worst_erasure": 41.73805090006197
+      },
+      "awgn_4_4_symmetric": {
+        "none": 52.58017794330567,
+        "image": 42.886578384716,
+        "text": 42.79226153527824,
+        "average_erasure": 42.83941995999712,
+        "worst_erasure": 42.79226153527824
+      },
+      "awgn_4_4_targeted": {
+        "none": 58.35161045589257,
+        "image": 46.92220153113979,
+        "text": 45.87971584247193,
+        "average_erasure": 46.40095868680586,
+        "worst_erasure": 45.87971584247193
+      },
+      "awgn_4_4_joint": {
+        "none": 58.62145665218181,
+        "image": 47.592247741223446,
+        "text": 46.47734326505291,
+        "average_erasure": 47.034795503138184,
+        "worst_erasure": 46.47734326505291
+      },
+      "awgn_4_4_joint_matched": {
+        "none": 59.38875094834035,
+        "image": 48.19056486654246,
+        "text": 47.224463756121374,
+        "average_erasure": 47.70751431133192,
+        "worst_erasure": 47.224463756121374
+      }
+    }
+  }
+}

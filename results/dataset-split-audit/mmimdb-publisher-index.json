@@ -1,0 +1,35 @@
+{
+  "downloaded_range_bytes": 308473,
+  "splits": {
+    "train": {
+      "publisher_hdf5_bounds": [
+        0,
+        15552
+      ],
+      "publisher_hdf5_id_count": 15552,
+      "ordered_id_list_matches_memprompt": false,
+      "memprompt_ids_not_in_hdf5_split": 0,
+      "hdf5_ids_not_in_memprompt_split": 0
+    },
+    "dev": {
+      "publisher_hdf5_bounds": [
+        15552,
+        18160
+      ],
+      "publisher_hdf5_id_count": 2608,
+      "ordered_id_list_matches_memprompt": false,
+      "memprompt_ids_not_in_hdf5_split": 0,
+      "hdf5_ids_not_in_memprompt_split": 0
+    },
+    "test": {
+      "publisher_hdf5_bounds": [
+        18160,
+        25959
+      ],
+      "publisher_hdf5_id_count": 7799,
+      "ordered_id_list_matches_memprompt": false,
+      "memprompt_ids_not_in_hdf5_split": 0,
+      "hdf5_ids_not_in_memprompt_split": 0
+    }
+  }
+}

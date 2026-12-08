@@ -160,11 +160,13 @@ class Codec(nn.Module):
     def __init__(self, dims, classes, method):
         super().__init__()
         self.method = method
-        self.extra = dict(mask=(0, 0), single=(2, 0), symmetric=(2, 2), joint=(2, 2))[method]
+        self.extra = dict(mask=(0, 0), single=(2, 0), symmetric=(2, 2), joint=(2, 2), targeted=(2, 2))[method]
         self.image_stem, self.text_stem = (mlp(dim, 128, 96) for dim in dims)
         self.local = nn.ModuleList(nn.Linear(96, 2 * (USES-add)) for add in self.extra)
         if method == 'joint':
             self.evidence = mlp(192, 36, 4)
+        elif method == 'targeted':
+            self.evidence = nn.ModuleList(mlp(192, 18, 4) for _ in range(2))
         elif method == 'symmetric':
             self.evidence = nn.ModuleList(mlp(96, 36, 4) for _ in range(2))
         elif method == 'single':
@@ -176,6 +178,9 @@ class Codec(nn.Module):
         if self.method == 'joint':
             shared = self.evidence(torch.cat(hidden, dim=-1))
             extra = (shared, shared)
+        elif self.method == 'targeted':
+            multimodal = torch.cat(hidden, dim=-1)
+            extra = tuple(head(multimodal) for head in self.evidence)
         elif self.method == 'symmetric':
             extra = (self.evidence[0](hidden[1]), self.evidence[1](hidden[0]))
         elif self.method == 'single':

@@ -1,0 +1,76 @@
+{
+  "archive_revision": "a417bd8f3056ff3d49a207eae3956d7fc3abe350",
+  "archive_bytes": 8268462033,
+  "archive_sha256_publisher_lfs_not_locally_recomputed": "bdd99f0b4dc807af6ec62c205d24b4667e7fafb5ad8bddcc0745507cf183e92c",
+  "archive_zip_central_members": 90915,
+  "archive_non_image_files": [
+    "UPMC-Food-101/test.csv",
+    "UPMC-Food-101/texts/test_titles.csv",
+    "UPMC-Food-101/texts/train_titles.csv",
+    "UPMC-Food-101/train.csv"
+  ],
+  "image_entries_by_archive_role": {
+    "test": 22716,
+    "train": 67988
+  },
+  "duplicate_zip_image_basenames": 0,
+  "zero_byte_images_in_index": 0,
+  "exact_content_by_crc32_uncompressed_size_candidate_groups_not_verified": 2643,
+  "exact_content_by_crc32_uncompressed_size_cross_archive_role_candidate_groups_not_verified": 1086,
+  "nominal_ids_repeated_in_memprompt": 0,
+  "titles_entries": 90688,
+  "title_keys_outside_split": 0,
+  "zip_basenames_outside_split": 0,
+  "source_csv_join": {
+    "train": {
+      "label_csv_rows": 65085,
+      "title_csv_rows": 67972,
+      "duplicate_label_csv_ids": 0,
+      "duplicate_title_csv_ids": 0,
+      "only_in_label_csv": 0,
+      "only_in_title_csv": 2887,
+      "only_in_label_csv_not_in_memprompt_split": 0,
+      "only_in_memprompt_split_not_in_label_csv": 2903,
+      "label_csv_vs_mirror_title_mismatch_common_id": 189,
+      "label_csv_vs_titles_csv_mismatch_common_id": 189,
+      "csv_category_vs_zip_mismatch_common_id": 0,
+      "csv_numeric_label_matches_memprompt_index_rows": 1977
+    },
+    "test": {
+      "label_csv_rows": 21683,
+      "title_csv_rows": 22716,
+      "duplicate_label_csv_ids": 0,
+      "duplicate_title_csv_ids": 0,
+      "only_in_label_csv": 0,
+      "only_in_title_csv": 1033,
+      "only_in_label_csv_not_in_memprompt_split": 0,
+      "only_in_memprompt_split_not_in_label_csv": 1033,
+      "label_csv_vs_mirror_title_mismatch_common_id": 974,
+      "label_csv_vs_titles_csv_mismatch_common_id": 974,
+      "csv_category_vs_zip_mismatch_common_id": 0,
+      "csv_numeric_label_matches_memprompt_index_rows": 660
+    }
+  },
+  "source_csv_sha256": {
+    "test.csv": "b3f47522bb028b2f35678f5d82aaaaa9b45d096108ddbfa14185a1668328cc4d",
+    "test_titles.csv": "465028793c7734644ef5982694ec1f6a0f78424105d2481044025be745edba2a",
+    "train.csv": "15af341c11c798cce534b2ba3eb653b432e0d5675d53330738e9c086b3463d32",
+    "train_titles.csv": "6924273792c9c895e0cac11c2944db5aff04e06e3af5b7fa23acfd6db2d4f636"
+  },
+  "pilot_selection_seed": 601572,
+  "pilot_selected_per_class": {
+    "train": 72,
+    "val": 12,
+    "test": 32
+  },
+  "full_archive_sha256_checked_locally": false,
+  "local_ranges_unique_bytes": 1361920872,
+  "raw_archive_complement_bytes_before_counting_audit_csv_range": 6906541161,
+  "audit_metadata_range_bytes": 3111323,
+  "local_selected_cross_split_duplicate_sha256_groups": 28,
+  "local_selected_within_one_split_duplicate_sha256_groups": 45,
+  "local_selected_within_one_split_duplicate_sha256_groups_by_split": {
+    "train": 31,
+    "test": 14
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "food101_scope": "final_stage",
+  "food101_test_samples": 22614,
+  "snr_db": [
+    -6,
+    0,
+    6,
+    12
+  ],
+  "snr_figure_allocation": "4+4",
+  "fig3_food101_allocation": "6+2",
+  "fig1_grid": [
+    [
+      "mask",
+      "8+0"
+    ],
+    [
+      "single",
+      "7+1"
+    ],
+    [
+      "single",
+      "6+2"
+    ],
+    [
+      "single",
+      "5+3"
+    ],
+    [
+      "single",
+      "4+4"
+    ],
+    [
+      "symmetric",
+      "7+1"
+    ],
+    [
+      "symmetric",
+      "6+2"
+    ],
+    [
+      "symmetric",
+      "5+3"
+    ],
+    [
+      "symmetric",
+      "4+4"
+    ],
+    [
+      "targeted",
+      "7+1"
+    ],
+    [
+      "targeted",
+      "6+2"
+    ],
+    [
+      "targeted",
+      "5+3"
+    ],
+    [
+      "targeted",
+      "4+4"
+    ]
+  ],
+  "fig1_point_estimate_nondominated": [
+    [
+      "targeted",
+      "4+4"
+    ]
+  ],
+  "source_sha256": {
+    "mmimdb/link/metrics.csv": "a4ef306b2d290762fca655350e39703d33ec2cc29ab8587065ea6973efd006eb",
+    "mosei-d/bert/metrics.csv": "de3a7302b834423dcf2a64bdca3417201caa6ea4a8d04da9e65c6c9df27f4d60",
+    "upmc-food101/final/audit.json": "ac9cba98bd3a15ec0b468a3f9de54a89140ef9122f891e765bdd4fbe72a6b666",
+    "upmc-food101/final/metrics.csv": "ece24f7a5f164633af5b609b7a42d281fabf927e0218cb25e8261f4afac0a823",
+    "upmc-food101/final/paired_ci.csv": "a209b880b4ced28effe749c2175c68cc37b0ab420a52944a7afc85b8bce5ded3",
+    "upmc-food101/final/summary.csv": "0cce64c6bdcfe9dcd3f125a3aa6d3439136878a71969fd9b9f9ee5c4d852afed"
+  }
+}

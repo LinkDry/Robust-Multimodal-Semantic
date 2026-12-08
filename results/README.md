@@ -9,5 +9,8 @@
 | CMU-MOSEI 支线 D | [TF-IDF](mosei-d/tfidf/) · [冻结 BERT](mosei-d/bert/) |
 | MM-IMDb | [无信道](mmimdb/health/) · [链路](mmimdb/link/) · [配对区间](mmimdb/bootstrap.json) |
 | UPMC Food-101 | [原始标题体检](upmc-food101/health-raw.json) · [去词诊断](upmc-food101/health-redacted.json) · [逐 SNR 链路表](upmc-food101/link.csv) · [汇总及配对区间](upmc-food101/link.json) |
+| UPMC Food-101 收尾实验 | [AWGN 配比前沿](upmc-food101/pareto/summary.csv) · [Rayleigh 分条件与区间](upmc-food101/rayleigh/) · [AWGN 三项消融](upmc-food101/ablation/) |
+| UPMC Food-101 论文锁定版（22,614 测试） | [汇总、分 SNR、消融和区间](upmc-food101/final/) · [终审](../docs/icme2027-final-audit.md) · [论文图](../figures/) |
+| 数据划分审计 | [UPMC Food-101](dataset-split-audit/upmc-splits.csv) · [MM-IMDb](dataset-split-audit/mmimdb-splits.csv) |
 
-MM-IMDb 与 UPMC Food-101 的结果对应各自报告中定义的可核对配对子集；不是全量官方基准。不同实验的指标单位按列名和对应报告解读。
+MM-IMDb 和 UPMC Food-101 的先导结果使用报告定义的配对子集；Food-101 `final/` 使用完整测试成员经过去重后的 22,614 条，但训练和验证仍是冻结子集。不同实验的指标单位按列名和对应报告解读。
