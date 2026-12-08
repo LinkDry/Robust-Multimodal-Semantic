@@ -9,6 +9,15 @@
   ],
   "snr_figure_allocation": "4+4",
   "fig3_food101_allocation": "6+2",
+  "figure_style": {
+    "font": "Times New Roman",
+    "pdf_fonttype": 42,
+    "dpi": 300,
+    "widths_in": [
+      3.45,
+      7.16
+    ]
+  },
   "fig1_grid": [
     [
       "mask",
@@ -70,6 +79,7 @@
     ]
   ],
   "source_sha256": {
+    "figure-ci/cross-dataset-final.csv": "59c74e928ec27d0b8bc3f3a7fa96970f62215c05b03570363396edf9894a048e",
     "mmimdb/link/metrics.csv": "1225b16d9e1d7d3fb9404abde5fa22c6e4bcbb6162efa24610e98a94bba4531d",
     "mosei-d/bert/metrics.csv": "a4b11020a90ed533a5dd265de0e386126c611c1baf2bd94a360a58b362751a15",
     "upmc-food101/final/audit.json": "ac9cba98bd3a15ec0b468a3f9de54a89140ef9122f891e765bdd4fbe72a6b666",

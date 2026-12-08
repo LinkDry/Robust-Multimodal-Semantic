@@ -12,7 +12,7 @@ Regenerate with `python -B -m experiments.system_architecture_figure` from the r
 
 ## Results figures
 
-**Reproduce (from the repository root).** Requires Python and Matplotlib. Run when the final stage has written `results/upmc-food101/final/{metrics,summary,paired_ci}.csv` and the completion marker `audit.json`. The command checks that the audit records a completed full-test protocol and rejects missing, incomplete, duplicate, or inconsistent figure inputs rather than silently using pilot data. No training or data downloads are performed.
+**Reproduce (from the repository root).** Requires Python, Matplotlib and an installed Times New Roman font. Run when the final stage has written `results/upmc-food101/final/{metrics,summary,paired_ci}.csv` and the completion marker `audit.json`. The renderer verifies the completed full-test protocol and rejects missing, incomplete, duplicate, or inconsistent figure inputs (including Fig. 3 intervals) rather than silently substituting other data or fonts. No training or data downloads are performed.
 
 ```powershell
 python -B -m experiments.food101_paper_figures
@@ -24,13 +24,20 @@ For a layout smoke test only:
 python -B -m experiments.food101_paper_figures --pilot --output "$env:TEMP/icme2027-figures-pilot"
 ```
 
-Pilot PDFs and previews are explicitly stamped **PILOT SUBSETS** and cannot be written into the paper's `figures/` directory. The renderer exports vector PDFs and 300 DPI PNGs at 3.5 in (Fig. 1, one column) or 7.16 in (Figs. 2–3, two columns), plus `sources.json` (source SHA-256 hashes, selected allocation, point-estimate frontier) and `fig3-data.csv` (the plotted contrasts at full precision). The final stage's `paired_ci.csv` is tracked for provenance; the figures show point estimates, not significance tests.
+Pilot PDFs and previews are explicitly stamped **PILOT SUBSETS** and cannot be written into the paper's `figures/` directory. The renderer exports vector PDFs with embedded TrueType fonts (`pdf.fonttype=42`) and 300 DPI PNGs at **3.45 in** (Fig. 1, one column) or **7.16 in** (Figs. 2–3, two columns). `sources.json` records source SHA-256 hashes, selected allocation, and the point-estimate frontier. `fig3-data.csv` records the plotted contrasts, their paired 95% intervals, and bootstrap units. Line identities use marker shapes and dash patterns; Fig. 3 instead distinguishes the methods with hatching and solid fill.
 
 | Figure | Suggested caption and interpretation |
 |---|---|
 | `fig1-food101-pareto` | AWGN redundancy sweep on UPMC Food-101. Top-1 is averaged equally over −6/0/6/12 dB; mean erasure averages image and text outages. The connected points trace allocations, not continuous interpolation. Rings identify nondominated **point estimates on the plotted four-method grid**, not statistically significant dominance. Shared-head ablations are excluded. The allocation labels refer to each carrying link; single text repetition leaves the text link at 8+0. |
 | `fig2-food101-snr` | Top-1 under AWGN and Rayleigh by SNR. The default final view uses 4+4 (choose 6+2 with `--snr-ratio 6+2`); mask-only is 8+0. The first two columns show no erasure and mean erasure; the last always shows **text erased**, not necessarily the minimum of the two outage scores. Pilot view is 6+2. Rayleigh uses the matched experiment's perfect-RX-CSI LMMSE setting and separately trained models. |
-| `fig3-cross-dataset` | Independent within-dataset contrasts. `Mean` averages all single-link erasures tested for that dataset (three for MOSEI, two for the image–text datasets); `Text` isolates text erasure. Each contrast is summary minus the strongest *available* repetition by mean test score for that endpoint, a descriptive comparison rather than a deployed test-selected policy. Targeted summary is a separate Food-101 marker; it is not treated as the same method as the historical shared head. No trend line, fitted relationship, or phase threshold is implied. |
+| `fig3-cross-dataset` | Independent within-dataset contrasts with paired 95% bootstrap error bars. `Mean erasure` averages all single-link erasures tested for that dataset (three for MOSEI, two for the image–text datasets); `Text erased` isolates text erasure. Each contrast is summary minus the strongest *available* repetition by mean test score for that endpoint, a descriptive comparison rather than a deployed test-selected policy. The filled `Ours` bars mark the distinct targeted method. No trend line, fitted relationship, or phase threshold is implied. |
+
+**Fig. 3 interval provenance.** The paired resampling units are video ID for non-neutral MOSEI clips (2,000 draws), movie ID for MM-IMDb (1,000 draws; reused from the [archived Macro-F1 intervals](../results/mmimdb/bootstrap.json)), and decoded image pixels for final Food-101 (2,000 draws; pilot uses image ID). Intervals are conditional on the saved training seeds and evaluation draws, not adjusted for multiple comparisons or choosing the reference. The [archived intervals](../results/figure-ci/) allow regeneration without local predictions. With local predictions, regenerate them as follows:
+
+```powershell
+python -B -m experiments.food101_figure_intervals --output results/figure-ci/cross-dataset-final.csv
+python -B -m experiments.food101_figure_intervals --pilot --output results/figure-ci/cross-dataset-pilot.csv
+```
 
 ## Historical comparison for Fig. 3
 
