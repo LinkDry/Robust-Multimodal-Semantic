@@ -1,5 +1,17 @@
 # ICME 2027 figures
 
+## System architecture
+
+`fig0-system-architecture.pdf` and its 300 DPI PNG preview share a 7.16 × 2.85 in artboard. The only raster element in the PDF is the center-cropped test photograph. The diagram shows inference with asymmetric heads. Red follows the joint summary from the two heads to the side slots; the muted text-link output shows an erasure, not a broken physical connection.
+
+**Paper caption.** Each link transmits four local and four summary symbols with energy 8. Separate heads encode the joint image–text features into the two side payloads. When the text link is erased, the image link still carries evidence from both inputs. Training gives equal weight to classification losses for intact, image-erased, and text-erased reception.
+
+**Method details (not labels in the diagram).** The two links share a total budget of 16 complex symbols and energy 16. Each local and side segment is separately power-normalized before transmission. The receiver zeros unavailable observations and concatenates the masked streams; it does not learn a gate. AWGN has unit gain; the Rayleigh experiment assumes perfect receiver CSI and applies scalar LMMSE equalization before masking. The training objective is $L_{\rm joint}=(L_{\rm intact}+L_{\rm img\text{-}erased}+L_{\rm txt\text{-}erased})/3$. In the shared-head ablation, the same joint input yields identical side payloads before the channel; that alternative is not a second stage of this diagram.
+
+Regenerate with `python -B -m experiments.system_architecture_figure` from the repository root. The command uses the locked local Food-101 test cache, verified ZIP ranges, actual titles, and the stored predictions. The visual scorer selects a high-contrast test photo before looking up its recorded prediction (AWGN 12 dB, 4+4, seed 11, first draw, text link erased). Exact sample provenance is written under local `runs/upmc-food101/`.
+
+## Results figures
+
 **Reproduce (from the repository root).** Requires Python and Matplotlib. Run when the final stage has written `results/upmc-food101/final/{metrics,summary,paired_ci}.csv` and the completion marker `audit.json`. The command checks that the audit records a completed full-test protocol and rejects missing, incomplete, duplicate, or inconsistent figure inputs rather than silently using pilot data. No training or data downloads are performed.
 
 ```powershell
